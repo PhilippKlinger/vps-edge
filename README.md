@@ -19,7 +19,7 @@ Shared edge proxy for all projects on the VPS: [Caddy](https://caddyserver.com/)
 ## Overview
 
 - Caddy terminates TLS for every project on the VPS, with automatic certificates
-- Shared security headers for all sites: HSTS, `nosniff`, referrer policy, no `Server` header
+- Shared security headers for all sites: HSTS, `nosniff`, referrer policy; responses of the sites carry no `Server` header, but Caddy's own redirect to HTTPS and its 502 do
 - One file per project in `sites/`; project stacks join the network `edge` and never publish ports themselves
 - Publishes only the public status page of [vps-monitoring](https://github.com/PhilippKlinger/vps-monitoring); the rest of Uptime Kuma stays unreachable
 - Logs go to journald with a time limit of 14 days
